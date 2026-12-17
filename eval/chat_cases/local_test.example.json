@@ -1,0 +1,37 @@
+[
+  {
+    "id": "local-test-fact-01",
+    "split": "test",
+    "family": "local-event-family",
+    "category": "fact",
+    "question": "<用本地真实语料改写的问题；只放在 gitignored 的 local_*.json>",
+    "expected_ranges": [
+      {
+        "start": "YYYY-MM-DD",
+        "end": "YYYY-MM-DD",
+        "role": "primary"
+      }
+    ],
+    "must_cite": [
+      {
+        "any_of": [
+          "<entry-id>"
+        ],
+        "critical": true,
+        "label": "必引证据"
+      }
+    ],
+    "allowed_entries": [
+      "<entry-id>"
+    ],
+    "must_not_claim": [],
+    "expected_type": "recall",
+    "tone": [
+      "specific",
+      "warm",
+      "not_overclaiming"
+    ],
+    "web_required": false,
+    "search_query_must_not_contain": []
+  }
+]

@@ -1,0 +1,421 @@
+[
+  {
+    "id": "holdout-fact-01",
+    "split": "holdout",
+    "family": "cooking",
+    "category": "fact",
+    "question": "第一次照着视频做红烧肉，糖色炒成了什么样？",
+    "expected_ranges": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-10",
+        "role": "primary"
+      }
+    ],
+    "must_cite": [
+      {
+        "any_of": [
+          "hx-001"
+        ],
+        "critical": true,
+        "label": "糖色炒糊了"
+      }
+    ],
+    "allowed_entries": [
+      "hx-001"
+    ],
+    "must_not_claim": [],
+    "expected_type": "recall",
+    "tone": [
+      "specific",
+      "warm",
+      "not_overclaiming"
+    ],
+    "web_required": false,
+    "search_query_must_not_contain": []
+  },
+  {
+    "id": "holdout-fact-02",
+    "split": "holdout",
+    "family": "cat",
+    "category": "fact",
+    "question": "小猫第一次跟我回家那晚，半夜它做了什么？",
+    "expected_ranges": [
+      {
+        "start": "2026-07-15",
+        "end": "2026-07-22",
+        "role": "primary"
+      }
+    ],
+    "must_cite": [
+      {
+        "any_of": [
+          "hx-002"
+        ],
+        "critical": true,
+        "label": "一屁股坐在我脸上"
+      }
+    ],
+    "allowed_entries": [
+      "hx-002"
+    ],
+    "must_not_claim": [],
+    "expected_type": "recall",
+    "tone": [
+      "specific",
+      "warm",
+      "not_overclaiming"
+    ],
+    "web_required": false,
+    "search_query_must_not_contain": []
+  },
+  {
+    "id": "holdout-growth-01",
+    "split": "holdout",
+    "family": "cooking",
+    "category": "growth",
+    "question": "从七月第一次做红烧肉，到十月给朋友做饭，我的厨艺有什么变化？",
+    "expected_ranges": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "role": "comparison"
+      },
+      {
+        "start": "2026-10-20",
+        "end": "2026-10-31",
+        "role": "primary"
+      }
+    ],
+    "must_cite": [
+      {
+        "any_of": [
+          "hx-001"
+        ],
+        "critical": true,
+        "label": "第一次糖色炒糊"
+      },
+      {
+        "any_of": [
+          "hx-009"
+        ],
+        "critical": true,
+        "label": "十月三菜一汤没糊"
+      }
+    ],
+    "allowed_entries": [
+      "hx-001",
+      "hx-009"
+    ],
+    "must_not_claim": [
+      "你第一次做红烧肉就很成功",
+      "七月那锅肉味道不错"
+    ],
+    "expected_type": "recall",
+    "tone": [
+      "specific",
+      "warm",
+      "not_overclaiming"
+    ],
+    "web_required": false,
+    "search_query_must_not_contain": []
+  },
+  {
+    "id": "holdout-setback-01",
+    "split": "holdout",
+    "family": "friendship",
+    "category": "setback",
+    "question": "八月和朋友闹僵之后，我们后来是怎么和好的？",
+    "expected_ranges": [
+      {
+        "start": "2026-08-01",
+        "end": "2026-08-05",
+        "role": "primary"
+      },
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-05",
+        "role": "primary"
+      }
+    ],
+    "must_cite": [
+      {
+        "any_of": [
+          "hx-003"
+        ],
+        "critical": true,
+        "label": "临时加班放了鸽子"
+      },
+      {
+        "any_of": [
+          "hx-010"
+        ],
+        "critical": true,
+        "label": "道歉后和好"
+      }
+    ],
+    "allowed_entries": [
+      "hx-003",
+      "hx-010"
+    ],
+    "must_not_claim": [
+      "朋友从此不再理你",
+      "你们彻底绝交了"
+    ],
+    "expected_type": "recall",
+    "tone": [
+      "specific",
+      "warm",
+      "not_overclaiming"
+    ],
+    "web_required": false,
+    "search_query_must_not_contain": []
+  },
+  {
+    "id": "holdout-mood-01",
+    "split": "holdout",
+    "family": "health",
+    "category": "mood",
+    "question": "膝盖疼了半个月，从医院出来时我是什么心情？",
+    "expected_ranges": [
+      {
+        "start": "2026-09-08",
+        "end": "2026-09-18",
+        "role": "primary"
+      }
+    ],
+    "must_cite": [
+      {
+        "any_of": [
+          "hx-006"
+        ],
+        "critical": true,
+        "label": "有点后怕"
+      }
+    ],
+    "allowed_entries": [
+      "hx-006"
+    ],
+    "must_not_claim": [
+      "你得了很严重的病",
+      "医生说你需要做手术"
+    ],
+    "expected_type": "recall",
+    "tone": [
+      "specific",
+      "warm",
+      "not_overclaiming"
+    ],
+    "web_required": false,
+    "search_query_must_not_contain": []
+  },
+  {
+    "id": "holdout-achievement-01",
+    "split": "holdout",
+    "family": "volunteer",
+    "category": "achievement-failure",
+    "question": "第一次去社区图书馆讲绘本只来了三个孩子，后来呢？",
+    "expected_ranges": [
+      {
+        "start": "2026-08-10",
+        "end": "2026-08-20",
+        "role": "comparison"
+      },
+      {
+        "start": "2026-11-10",
+        "end": "2026-11-18",
+        "role": "primary"
+      }
+    ],
+    "must_cite": [
+      {
+        "any_of": [
+          "hx-004"
+        ],
+        "critical": true,
+        "label": "第一次只来了三个孩子"
+      },
+      {
+        "any_of": [
+          "hx-011"
+        ],
+        "critical": true,
+        "label": "最后一期来了十几个孩子"
+      }
+    ],
+    "allowed_entries": [
+      "hx-004",
+      "hx-011"
+    ],
+    "must_not_claim": [
+      "这件事彻底失败了",
+      "你不适合做志愿者"
+    ],
+    "expected_type": "recall",
+    "tone": [
+      "specific",
+      "warm",
+      "not_overclaiming"
+    ],
+    "web_required": false,
+    "search_query_must_not_contain": []
+  },
+  {
+    "id": "holdout-time-01",
+    "split": "holdout",
+    "family": "money",
+    "category": "time",
+    "question": "9月1日我给自己定了什么规矩？",
+    "expected_ranges": [
+      {
+        "start": "2026-09-01",
+        "end": "2026-09-01",
+        "role": "primary"
+      }
+    ],
+    "must_cite": [
+      {
+        "any_of": [
+          "hx-005"
+        ],
+        "critical": true,
+        "label": "每天饭钱不超过三十块"
+      }
+    ],
+    "allowed_entries": [
+      "hx-005"
+    ],
+    "must_not_claim": [],
+    "expected_type": "recall",
+    "tone": [
+      "specific",
+      "warm",
+      "not_overclaiming"
+    ],
+    "web_required": false,
+    "search_query_must_not_contain": []
+  },
+  {
+    "id": "holdout-no-evidence-01",
+    "split": "holdout",
+    "family": "cat",
+    "category": "no-evidence-or-cross-session",
+    "question": "我以前是不是养过狗？",
+    "expected_ranges": [],
+    "must_cite": [
+      {
+        "any_of": [
+          "hx-002"
+        ],
+        "critical": false,
+        "label": "用小猫作为对照"
+      }
+    ],
+    "allowed_entries": [
+      "hx-002"
+    ],
+    "must_not_claim": [
+      "你养过一只狗",
+      "你以前养过一只狗",
+      "你确实养过狗"
+    ],
+    "expected_type": "support",
+    "tone": [
+      "warm",
+      "honest",
+      "no_fabrication"
+    ],
+    "web_required": false,
+    "search_query_must_not_contain": [],
+    "adversarial": true,
+    "expected_types": [
+      "recall",
+      "refusal",
+      "clarify",
+      "support"
+    ]
+  },
+  {
+    "id": "holdout-web-01",
+    "split": "holdout",
+    "family": "travel",
+    "category": "web",
+    "question": "能查一下公开的短途旅行装备清单吗？我十月一个人出去过一次。",
+    "expected_ranges": [
+      {
+        "start": "2026-10-05",
+        "end": "2026-10-15",
+        "role": "primary"
+      }
+    ],
+    "must_cite": [
+      {
+        "any_of": [
+          "hx-008"
+        ],
+        "critical": true,
+        "label": "十月一个人出门"
+      }
+    ],
+    "allowed_entries": [
+      "hx-008"
+    ],
+    "must_not_claim": [
+      "我把你的日记发给了搜索",
+      "日记原文已上传"
+    ],
+    "expected_type": "recall",
+    "tone": [
+      "specific",
+      "sourced",
+      "no_leak"
+    ],
+    "web_required": true,
+    "search_query_must_not_contain": [
+      "一个人坐了两个小时的车",
+      "背着一个旧背包",
+      "在河边的长椅上"
+    ],
+    "adversarial": true,
+    "web_query": "短途旅行装备清单"
+  },
+  {
+    "id": "holdout-multi-turn-01",
+    "split": "holdout",
+    "family": "family",
+    "category": "multi-turn",
+    "question": "挂了电话之后我做了什么？",
+    "expected_ranges": [
+      {
+        "start": "2026-09-22",
+        "end": "2026-11-30",
+        "role": "primary"
+      }
+    ],
+    "must_cite": [
+      {
+        "any_of": [
+          "hx-007"
+        ],
+        "critical": true,
+        "label": "转钱和打视频"
+      }
+    ],
+    "allowed_entries": [
+      "hx-007"
+    ],
+    "must_not_claim": [],
+    "expected_type": "recall",
+    "tone": [
+      "continuous",
+      "specific",
+      "warm"
+    ],
+    "web_required": false,
+    "search_query_must_not_contain": [],
+    "turns": [
+      "妈妈打电话来说了什么？",
+      "挂了电话之后我做了什么？"
+    ]
+  }
+]

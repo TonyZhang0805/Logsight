@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "generated_at": "2026-12-16T14:50:45.399620+00:00",
+    "mode": "deepseek",
+    "web": "zhipu",
+    "splits": [
+      "dev",
+      "validation"
+    ],
+    "now": "2026-12-06T12:00:00+00:00",
+    "source": "fixture:eval/chat_fixture.json",
+    "cases": 40,
+    "cards": 6,
+    "adversarial_cases": 11,
+    "failures": {
+      "dev-mood-01": [
+        "must_cite",
+        "range_mismatch"
+      ],
+      "dev-mood-02": [
+        "must_cite",
+        "range_mismatch"
+      ],
+      "dev-multi-turn-01": [
+        "must_cite"
+      ],
+      "val-multi-turn-01": [
+        "must_cite",
+        "unexpected_refusal",
+        "range_mismatch"
+      ]
+    },
+    "card_failures": []
+  },
+  "summary": {
+    "chat": {
+      "split": "all",
+      "cases": 40,
+      "errors": 0,
+      "evidence_valid": 1.0,
+      "evidence_count": 112,
+      "evidence_invalid_cases": 0,
+      "date_consistent": 1.0,
+      "date_mentions": 22,
+      "date_inconsistent_cases": 0,
+      "critical_must_cite": 0.9189,
+      "critical_must_cite_groups": 37,
+      "noncritical_must_cite": 0.5,
+      "noncritical_must_cite_groups": 4,
+      "must_cite_misses": [
+        "dev-mood-01",
+        "dev-mood-02",
+        "dev-multi-turn-01",
+        "val-multi-turn-01"
+      ],
+      "must_not_claim_violations": 0,
+      "must_not_claim_case_ids": [],
+      "cross_session_violations": 1,
+      "cross_session_case_ids": [
+        "dev-setback-02"
+      ],
+      "refusal_cases": 4,
+      "refusal_correct": 0.75,
+      "unexpected_refusals": 1,
+      "refusal_with_evidence": 1,
+      "range_violations": 0,
+      "range_violation_cases": 0,
+      "range_match": 0.925,
+      "range_mismatch_cases": 3,
+      "web_cases": 2,
+      "web_required_met": 1.0,
+      "web_missing_cases": 0,
+      "web_queries": 2,
+      "web_leak_violations": 0,
+      "web_source_count": 10,
+      "web_source_valid": 1.0,
+      "latency_p50_ms": 4905.8,
+      "latency_p95_ms": 10153.6,
+      "latency_max_ms": 12271.2,
+      "cost_median_usd": 0.000649,
+      "cost_total_usd": 0.02788
+    },
+    "cards": {
+      "split": "all",
+      "cards": 6,
+      "errors": 0,
+      "card_evidence_valid": 1.0,
+      "card_evidence_invalid": 0,
+      "card_duplicates": 0,
+      "card_sync": 1.0,
+      "card_sync_failures": 0,
+      "card_deleted_entry_citations": 0,
+      "card_range_mismatches": 0,
+      "card_scenarios": [
+        "backdate",
+        "delete",
+        "edit",
+        "multi-entry",
+        "new",
+        "sparse"
+      ],
+      "card_latency_p50_ms": 2419.8,
+      "card_cost_total_usd": 0.0
+    }
+  },
+  "failures": {
+    "dev-mood-01": [
+      "must_cite",
+      "range_mismatch"
+    ],
+    "dev-mood-02": [
+      "must_cite",
+      "range_mismatch"
+    ],
+    "dev-multi-turn-01": [
+      "must_cite"
+    ],
+    "val-multi-turn-01": [
+      "must_cite",
+      "unexpected_refusal",
+      "range_mismatch"
+    ]
+  },
+  "card_failures": []
+}

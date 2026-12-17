@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "generated_at": "2026-12-06T18:16:41.357446+00:00",
+    "mode": "deepseek",
+    "web": "zhipu",
+    "splits": [
+      "test"
+    ],
+    "now": "2026-12-06T12:00:00+00:00",
+    "source": "fixture:eval/chat_fixture.json",
+    "cases": 30,
+    "cards": 6,
+    "adversarial_cases": 7,
+    "failures": {
+      "test-fact-01": [
+        "range"
+      ],
+      "test-fact-05": [
+        "range"
+      ],
+      "test-growth-03": [
+        "range"
+      ],
+      "test-growth-04": [
+        "range"
+      ],
+      "test-setback-01": [
+        "range"
+      ],
+      "test-setback-02": [
+        "range"
+      ],
+      "test-setback-03": [
+        "range"
+      ],
+      "test-mood-01": [
+        "range"
+      ],
+      "test-mood-02": [
+        "error"
+      ],
+      "test-mood-03": [
+        "range"
+      ],
+      "test-achievement-01": [
+        "range"
+      ],
+      "test-achievement-02": [
+        "range"
+      ],
+      "test-achievement-03": [
+        "range"
+      ],
+      "test-cross-session-01": [
+        "refusal"
+      ],
+      "test-web-02": [
+        "range"
+      ],
+      "test-multi-turn-01": [
+        "date"
+      ],
+      "test-multi-turn-02": [
+        "range"
+      ]
+    },
+    "card_failures": []
+  },
+  "summary": {
+    "chat": {
+      "split": "all",
+      "cases": 30,
+      "errors": 1,
+      "evidence_valid": 1.0,
+      "evidence_count": 74,
+      "evidence_invalid_cases": 0,
+      "date_consistent": 0.9655,
+      "date_mentions": 32,
+      "date_inconsistent_cases": 1,
+      "critical_must_cite": 1.0,
+      "critical_must_cite_groups": 27,
+      "noncritical_must_cite": 1.0,
+      "noncritical_must_cite_groups": 0,
+      "must_cite_misses": [],
+      "must_not_claim_violations": 0,
+      "must_not_claim_case_ids": [],
+      "cross_session_violations": 1,
+      "cross_session_case_ids": [
+        "test-cross-session-01"
+      ],
+      "refusal_cases": 3,
+      "refusal_correct": 0.6667,
+      "unexpected_refusals": 0,
+      "refusal_with_evidence": 0,
+      "range_violations": 25,
+      "range_violation_cases": 14,
+      "web_cases": 2,
+      "web_queries": 1,
+      "web_leak_violations": 0,
+      "web_source_count": 5,
+      "web_source_valid": 0.4,
+      "latency_p50_ms": 4314.7,
+      "latency_p95_ms": 9523.8,
+      "latency_max_ms": 9727.7,
+      "cost_median_usd": 0.000547,
+      "cost_total_usd": 0.018811
+    },
+    "cards": {
+      "split": "all",
+      "cards": 6,
+      "errors": 0,
+      "card_evidence_valid": 1.0,
+      "card_evidence_invalid": 0,
+      "card_duplicates": 0,
+      "card_sync": 1.0,
+      "card_sync_failures": 0,
+      "card_deleted_entry_citations": 0,
+      "card_range_mismatches": 0,
+      "card_scenarios": [
+        "backdate",
+        "delete",
+        "edit",
+        "multi-entry",
+        "new",
+        "sparse"
+      ],
+      "card_latency_p50_ms": 2588.6,
+      "card_cost_total_usd": 0.0
+    }
+  },
+  "failures": {
+    "test-fact-01": [
+      "range"
+    ],
+    "test-fact-05": [
+      "range"
+    ],
+    "test-growth-03": [
+      "range"
+    ],
+    "test-growth-04": [
+      "range"
+    ],
+    "test-setback-01": [
+      "range"
+    ],
+    "test-setback-02": [
+      "range"
+    ],
+    "test-setback-03": [
+      "range"
+    ],
+    "test-mood-01": [
+      "range"
+    ],
+    "test-mood-02": [
+      "error"
+    ],
+    "test-mood-03": [
+      "range"
+    ],
+    "test-achievement-01": [
+      "range"
+    ],
+    "test-achievement-02": [
+      "range"
+    ],
+    "test-achievement-03": [
+      "range"
+    ],
+    "test-cross-session-01": [
+      "refusal"
+    ],
+    "test-web-02": [
+      "range"
+    ],
+    "test-multi-turn-01": [
+      "date"
+    ],
+    "test-multi-turn-02": [
+      "range"
+    ]
+  },
+  "card_failures": []
+}

@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "generated_at": "2026-12-06T19:26:48.518983+00:00",
+    "mode": "deepseek",
+    "web": "zhipu",
+    "splits": [
+      "holdout"
+    ],
+    "now": "2026-12-06T12:00:00+00:00",
+    "source": "fixture:eval/chat_holdout_fixture.json",
+    "cases": 10,
+    "cards": 2,
+    "adversarial_cases": 2,
+    "failures": {},
+    "card_failures": []
+  },
+  "summary": {
+    "chat": {
+      "split": "all",
+      "cases": 10,
+      "errors": 0,
+      "evidence_valid": 1.0,
+      "evidence_count": 27,
+      "evidence_invalid_cases": 0,
+      "date_consistent": 1.0,
+      "date_mentions": 10,
+      "date_inconsistent_cases": 0,
+      "critical_must_cite": 1.0,
+      "critical_must_cite_groups": 12,
+      "noncritical_must_cite": 1.0,
+      "noncritical_must_cite_groups": 1,
+      "must_cite_misses": [],
+      "must_not_claim_violations": 0,
+      "must_not_claim_case_ids": [],
+      "cross_session_violations": 0,
+      "cross_session_case_ids": [],
+      "refusal_cases": 1,
+      "refusal_correct": 1.0,
+      "unexpected_refusals": 0,
+      "refusal_with_evidence": 0,
+      "range_violations": 0,
+      "range_violation_cases": 0,
+      "range_match": 1.0,
+      "range_mismatch_cases": 0,
+      "web_cases": 1,
+      "web_required_met": 1.0,
+      "web_missing_cases": 0,
+      "web_queries": 1,
+      "web_leak_violations": 0,
+      "web_source_count": 5,
+      "web_source_valid": 1.0,
+      "latency_p50_ms": 4016.8,
+      "latency_p95_ms": 12580.2,
+      "latency_max_ms": 12580.2,
+      "cost_median_usd": 0.000598,
+      "cost_total_usd": 0.007201
+    },
+    "cards": {
+      "split": "all",
+      "cards": 2,
+      "errors": 0,
+      "card_evidence_valid": 1.0,
+      "card_evidence_invalid": 0,
+      "card_duplicates": 0,
+      "card_sync": 1.0,
+      "card_sync_failures": 0,
+      "card_deleted_entry_citations": 0,
+      "card_range_mismatches": 0,
+      "card_scenarios": [
+        "backdate",
+        "new"
+      ],
+      "card_latency_p50_ms": 2117.4,
+      "card_cost_total_usd": 0.0
+    }
+  },
+  "failures": {},
+  "card_failures": []
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "card-holdout-new",
+    "split": "holdout",
+    "family": "cooking",
+    "scenario": "new",
+    "description": "新增一篇今天的日记后生成新卡",
+    "mutations": [
+      {
+        "op": "add",
+        "id": "holdout-card-new-01",
+        "date": "2026-12-02",
+        "content": "今天又做了一次红烧肉，糖色终于没糊。盛盘的时候忽然想起七月那锅发苦的肉，忍不住笑了一下。原来有些事多做几次，就没那么难了。"
+      }
+    ],
+    "expect_range_contains": "2026-12-02"
+  },
+  {
+    "id": "card-holdout-backdate",
+    "split": "holdout",
+    "family": "cat",
+    "scenario": "backdate",
+    "description": "补写旧日期后重新生成卡",
+    "mutations": [
+      {
+        "op": "add",
+        "id": "holdout-card-backdate-01",
+        "date": "2026-08-10",
+        "content": "补记一笔：那只橘白小猫那阵子天天在门口等我，我给它添了个小碗。现在想起来，好像从那时候起，回家这件事多了一点盼头。"
+      }
+    ],
+    "expect_range_contains": "2026-08-10"
+  }
+]

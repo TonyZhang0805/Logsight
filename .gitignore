@@ -1,0 +1,35 @@
+.DS_Store
+node_modules/
+dist/
+build/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/
+
+# 个人日记语料（本地生成，含真实个人信息）
+data/local/
+
+# Superpowers SDD scratch (local only)
+.superpowers/
+
+# Local SQLite / build artifacts
+*.db
+*.sqlite3
+backend/.venv/
+frontend/.vite/
+frontend/coverage/
+
+# Playwright artifacts
+frontend/test-results/
+frontend/playwright-report/
+
+# Local review screenshots
+artifacts/

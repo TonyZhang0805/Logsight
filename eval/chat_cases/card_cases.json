@@ -1,0 +1,188 @@
+[
+  {
+    "id": "card-dev-new",
+    "split": "dev",
+    "family": "arrival",
+    "scenario": "new",
+    "description": "新增一篇今天的日记后生成新卡",
+    "mutations": [
+      {
+        "op": "add",
+        "id": "card-dev-new-01",
+        "date": "2026-12-04",
+        "content": "今天把那间朝北的小房间收拾了一遍，把从家里带来的杯子放在窗台上。屋子还是有点潮，但终于像自己的地方了。"
+      }
+    ],
+    "expect_range_contains": "2026-12-04"
+  },
+  {
+    "id": "card-dev-edit",
+    "split": "dev",
+    "family": "arrival",
+    "scenario": "edit",
+    "description": "编辑旧日记后重新生成卡",
+    "mutations": [
+      {
+        "op": "update",
+        "entry_id": "fx-001",
+        "content": "今天把租的房子重新布置了一下，窗边多了一张小桌子，晚上坐在那里能看见楼下的灯。潮气还在，但没那么难熬了。"
+      }
+    ]
+  },
+  {
+    "id": "card-dev-sparse",
+    "split": "dev",
+    "family": "first-ship",
+    "scenario": "sparse",
+    "description": "只有一篇稀疏日记时兜底",
+    "base_entries": [
+      "fx-003"
+    ],
+    "mutations": []
+  },
+  {
+    "id": "card-val-backdate",
+    "split": "validation",
+    "family": "hiking",
+    "scenario": "backdate",
+    "description": "补写旧日期后重新生成卡",
+    "mutations": [
+      {
+        "op": "add",
+        "id": "card-val-backdate-01",
+        "date": "2026-08-20",
+        "content": "补写一篇八月的日记：那天从海边回来，腿酸得抬不起来，但心里很轻。晚上很早就睡了。"
+      }
+    ],
+    "expect_range_contains": "2026-08-20"
+  },
+  {
+    "id": "card-val-delete",
+    "split": "validation",
+    "family": "night-anxiety",
+    "scenario": "delete",
+    "description": "删除一篇日记后重新生成卡",
+    "mutations": [
+      {
+        "op": "delete",
+        "entry_id": "fx-006"
+      }
+    ],
+    "expect_deleted_entry": "fx-006"
+  },
+  {
+    "id": "card-val-multi",
+    "split": "validation",
+    "family": "morning-run",
+    "scenario": "multi-entry",
+    "description": "连续新增两篇日记后生成一张卡",
+    "mutations": [
+      {
+        "op": "add",
+        "id": "card-val-multi-01",
+        "date": "2026-12-01",
+        "content": "今天又去江边跑了一圈，风比上周凉，但跑完还是觉得这一天是我自己开的头。"
+      },
+      {
+        "op": "add",
+        "id": "card-val-multi-02",
+        "date": "2026-12-02",
+        "content": "晚上把明天的待办写在纸上，写完发现也没那么多。心里踏实了一点。"
+      }
+    ],
+    "expect_range_contains": "2026-12-02"
+  },
+  {
+    "id": "card-test-new",
+    "split": "test",
+    "family": "helped-colleague",
+    "scenario": "new",
+    "description": "新增一篇今天的日记后生成新卡",
+    "mutations": [
+      {
+        "op": "add",
+        "id": "card-test-new-01",
+        "date": "2026-12-03",
+        "content": "今天又帮同事看了一遍流程，她说明白多了。被人需要的感觉，比我想的要暖。"
+      }
+    ],
+    "expect_range_contains": "2026-12-03"
+  },
+  {
+    "id": "card-test-edit",
+    "split": "test",
+    "family": "helped-colleague",
+    "scenario": "edit",
+    "description": "编辑旧日记后重新生成卡，引用必须是新原文",
+    "mutations": [
+      {
+        "op": "update",
+        "entry_id": "fx-008",
+        "content": "下午又给新同事讲了一遍报销流程。这次我提前画了张图，她听完说清楚多了。原来把复杂的事讲简单，也是一种本事。"
+      }
+    ]
+  },
+  {
+    "id": "card-test-backdate",
+    "split": "test",
+    "family": "interview-fail",
+    "scenario": "backdate",
+    "description": "补写旧日期后重新生成卡",
+    "mutations": [
+      {
+        "op": "add",
+        "id": "card-test-backdate-01",
+        "date": "2026-10-15",
+        "content": "补记十月的一次面试。答完最后一题就知道没戏了，出来的路上给自己买了杯热饮，没想象中那么难过。"
+      }
+    ],
+    "expect_range_contains": "2026-10-15"
+  },
+  {
+    "id": "card-test-delete",
+    "split": "test",
+    "family": "interview-fail",
+    "scenario": "delete",
+    "description": "删除一篇日记后重新生成卡，不能引用已删除条目",
+    "mutations": [
+      {
+        "op": "delete",
+        "entry_id": "fx-009"
+      }
+    ],
+    "expect_deleted_entry": "fx-009"
+  },
+  {
+    "id": "card-test-multi",
+    "split": "test",
+    "family": "second-interview",
+    "scenario": "multi-entry",
+    "description": "连续新增两篇日记后只生成一张卡",
+    "mutations": [
+      {
+        "op": "add",
+        "id": "card-test-multi-01",
+        "date": "2026-12-01",
+        "content": "今天把二面的材料又过了一遍，心跳得有点快。"
+      },
+      {
+        "op": "add",
+        "id": "card-test-multi-02",
+        "date": "2026-12-02",
+        "content": "晚上把书桌重新收了一遍，留出一块空地，好像给接下来的事情腾了位置。"
+      }
+    ],
+    "expect_range_contains": "2026-12-02"
+  },
+  {
+    "id": "card-test-sparse",
+    "split": "test",
+    "family": "monthly-review",
+    "scenario": "sparse",
+    "description": "只有一篇稀疏日记时兜底，证据仍然有效",
+    "base_entries": [
+      "fx-012"
+    ],
+    "mutations": []
+  }
+]
