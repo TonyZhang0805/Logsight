@@ -12,6 +12,7 @@ import RecentCardView from "../components/RecentCard";
 import MessageList from "../components/MessageList";
 import Composer from "../components/Composer";
 import EntryDrawer from "../components/EntryDrawer";
+import { useChatAutoScroll } from "../hooks/useChatAutoScroll";
 import { useRecentCard } from "../hooks/useRecentCard";
 
 function tempUserMessage(content: string): ChatMessage {
@@ -53,6 +54,14 @@ export default function ChatPage() {
   const loadSeqRef = useRef(0);
   const sendSeqRef = useRef(0);
   const { card: liveCard } = useRecentCard();
+  const followChat = useChatAutoScroll(id, loading, [
+    messages,
+    streaming,
+    streamingText,
+    statusText,
+    draftNotice,
+    error,
+  ]);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -111,6 +120,7 @@ export default function ChatPage() {
 
   async function send(text: string, sourceCardId?: string): Promise<boolean> {
     if (!id || streaming) return false;
+    followChat();
     const sendSeq = ++sendSeqRef.current;
     setError("");
     setStreaming(true);
