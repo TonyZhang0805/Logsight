@@ -37,7 +37,6 @@ function renderMessage(message: ChatMessage) {
       streaming={false}
       streamingText=""
       statusText=""
-      drafting={false}
       draftNotice=""
       error=""
       onEvidence={vi.fn()}
@@ -53,7 +52,6 @@ describe("MessageList", () => {
         streaming={false}
         streamingText=""
         statusText=""
-        drafting={false}
         draftNotice=""
         error=""
         onEvidence={vi.fn()}
@@ -76,7 +74,6 @@ describe("MessageList", () => {
         streaming={false}
         streamingText=""
         statusText=""
-        drafting={false}
         draftNotice=""
         error=""
         onEvidence={vi.fn()}
@@ -161,7 +158,6 @@ describe("MessageList", () => {
         streaming
         streamingText=""
         statusText="我在翻 9 月到 11 月的日记…"
-        drafting={false}
         draftNotice=""
         error=""
         onEvidence={vi.fn()}
@@ -171,37 +167,38 @@ describe("MessageList", () => {
   });
 });
 
-describe("draft states", () => {
-  it("labels unverified draft text and shows a retract notice", () => {
-    const { rerender } = render(
+describe("streaming presentation", () => {
+  it("shows streamed text without a checking badge", () => {
+    render(
       <MessageList
         messages={[]}
         streaming
         streamingText="这是一句草稿"
         statusText=""
-        drafting
         draftNotice=""
         error=""
         onEvidence={vi.fn()}
       />,
     );
-    expect(screen.getByText("草稿 · 核对中")).toBeInTheDocument();
     expect(screen.getByText("这是一句草稿")).toBeInTheDocument();
+    expect(screen.queryByText("草稿 · 核对中")).not.toBeInTheDocument();
+    expect(screen.queryByText(/核对/)).not.toBeInTheDocument();
+  });
 
-    rerender(
+  it("shows a natural retract notice without internal checking copy", () => {
+    render(
       <MessageList
         messages={[]}
         streaming
         streamingText=""
-        statusText="我在重新核对…"
-        drafting={false}
-        draftNotice="刚才那句没通过核对，我收回重说。"
+        statusText="我在想怎么说"
+        draftNotice="刚才那句和日记原文没对上，我重新说。"
         error=""
         onEvidence={vi.fn()}
       />,
     );
-    expect(screen.queryByText("草稿 · 核对中")).not.toBeInTheDocument();
-    expect(screen.getByText("刚才那句没通过核对，我收回重说。")).toBeInTheDocument();
-    expect(screen.getByText("我在重新核对…")).toBeInTheDocument();
+    expect(screen.getByText("刚才那句和日记原文没对上，我重新说。")).toBeInTheDocument();
+    expect(screen.getByText("我在想怎么说")).toBeInTheDocument();
+    expect(screen.queryByText(/核对/)).not.toBeInTheDocument();
   });
 });

@@ -1001,6 +1001,7 @@ async def test_streaming_answer_emits_draft_then_replaces_after_check(story):
     assert names.index("draft") < names.index("token")
     assert "replace" in names
     assert "retract" not in names
+    assert "checking" not in collector.stages()
     replace = collector.data_for("replace")[0]
     assert replace["text"] == result.answer.answer
 
@@ -1019,6 +1020,11 @@ async def test_streaming_invalid_draft_is_retracted_before_repair(story):
     retract_index = names.index("retract")
     replace_index = names.index("replace")
     assert retract_index < replace_index
+    assert "checking" not in collector.stages()
+    assert (
+        collector.data_for("retract")[0]["message"]
+        == "刚才那句和日记原文没对上，我重新说。"
+    )
     assert collector.data_for("replace")[0]["text"] == result.answer.answer
 
     rows = message_rows(conversation.id)

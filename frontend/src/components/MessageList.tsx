@@ -29,7 +29,6 @@ type Props = {
   streaming: boolean;
   streamingText: string;
   statusText: string;
-  drafting: boolean;
   draftNotice: string;
   error: string;
   onEvidence: (item: ChatEvidence) => void;
@@ -40,7 +39,6 @@ export default function MessageList({
   streaming,
   streamingText,
   statusText,
-  drafting,
   draftNotice,
   error,
   onEvidence,
@@ -97,7 +95,6 @@ export default function MessageList({
       {draftNotice && <p className="draft-notice">{draftNotice}</p>}
       {streaming && (
         <article className="message message-assistant message-streaming">
-          {drafting && streamingText && <p className="draft-badge">草稿 · 核对中</p>}
           <div className="message-body">
             {streamingText ? (
               <>

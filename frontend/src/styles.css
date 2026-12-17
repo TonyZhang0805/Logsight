@@ -1037,17 +1037,6 @@ footer {
   }
 }
 
-.draft-badge {
-  display: inline-block;
-  margin: 0 0 8px;
-  padding: 2px 8px;
-  border: 1px dashed var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.7rem;
-}
-
 .draft-notice {
   margin: 0 0 8px;
   padding: 8px 12px;
@@ -1055,12 +1044,6 @@ footer {
   color: var(--muted);
   font-family: ui-sans-serif, system-ui, sans-serif;
   font-size: 0.82rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .draft-badge {
-    border-style: solid;
-  }
 }
 
 .entry-preview {

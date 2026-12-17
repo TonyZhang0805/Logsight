@@ -38,6 +38,26 @@ test("recall card, chat answer, and evidence drawer", async ({ page, request }) 
 
   await expect(page.getByText("相关日记")).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText("本次未联网")).toBeVisible();
+  await expect(page.locator(".message-streaming")).toHaveCount(0);
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const messages = [...document.querySelectorAll(".message-list .message")];
+        const last = messages[messages.length - 1]?.getBoundingClientRect();
+        const composer = document.querySelector(".composer")?.getBoundingClientRect();
+        const root = document.documentElement;
+        const viewportBottom = window.scrollY + window.innerHeight;
+        return Boolean(
+          last &&
+            composer &&
+            root.scrollHeight > window.innerHeight + 120 &&
+            viewportBottom >= root.scrollHeight - 120 &&
+            last.bottom <= composer.top + 1 &&
+            composer.top < window.innerHeight,
+        );
+      }),
+    )
+    .toBe(true);
   const quote = page.locator(".evidence-chip .evidence-quote").first();
   await expect(quote).toBeVisible();
   const quoteStyle = await quote.evaluate((element) => {

@@ -12,6 +12,7 @@ import RecentCardView from "../components/RecentCard";
 import MessageList from "../components/MessageList";
 import Composer from "../components/Composer";
 import EntryDrawer from "../components/EntryDrawer";
+import { useChatAutoScroll } from "../hooks/useChatAutoScroll";
 import { useRecentCard } from "../hooks/useRecentCard";
 
 function tempUserMessage(content: string): ChatMessage {
@@ -40,7 +41,6 @@ export default function ChatPage() {
   const [streaming, setStreaming] = useState(false);
   const [streamingText, setStreamingText] = useState("");
   const [statusText, setStatusText] = useState("");
-  const [drafting, setDrafting] = useState(false);
   const [draftNotice, setDraftNotice] = useState("");
   const [allowWeb, setAllowWeb] = useState(false);
   const [webEnabled, setWebEnabled] = useState(false);
@@ -53,6 +53,14 @@ export default function ChatPage() {
   const loadSeqRef = useRef(0);
   const sendSeqRef = useRef(0);
   const { card: liveCard } = useRecentCard();
+  const followChat = useChatAutoScroll(id, loading, [
+    messages,
+    streaming,
+    streamingText,
+    statusText,
+    draftNotice,
+    error,
+  ]);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -111,12 +119,12 @@ export default function ChatPage() {
 
   async function send(text: string, sourceCardId?: string): Promise<boolean> {
     if (!id || streaming) return false;
+    followChat();
     const sendSeq = ++sendSeqRef.current;
     setError("");
     setStreaming(true);
     setStreamingText("");
     setStatusText("我在看该翻哪段日记…");
-    setDrafting(false);
     setDraftNotice("");
     setMessages((current) => [...current, tempUserMessage(text)]);
     const controller = new AbortController();
@@ -127,20 +135,20 @@ export default function ChatPage() {
     try {
       await streamChat(id, text, allowWeb, (event) => {
         if (event.event === "status") {
-          setStatusText(String(event.data.detail ?? "我在翻日记…"));
+          if (event.data.stage !== "checking") {
+            setStatusText(String(event.data.detail ?? "我在翻日记…"));
+          }
         } else if (event.event === "draft") {
-          setDrafting(true);
           setDraftNotice("");
         } else if (event.event === "token") {
           setStreamingText((current) => current + String(event.data.text ?? ""));
         } else if (event.event === "replace") {
           setStreamingText(String(event.data.text ?? ""));
-          setDrafting(false);
           setDraftNotice("");
         } else if (event.event === "retract") {
           setStreamingText("");
-          setDrafting(false);
-          setDraftNotice(String(event.data.message ?? "刚才那句没通过核对，我收回。"));
+          setStatusText("我在重新想怎么说");
+          setDraftNotice(String(event.data.message ?? "刚才那句和日记原文没对上，我重新说。"));
         } else if (event.event === "error") {
           failed = true;
           setError(String(event.data.message ?? "回答失败，请重试"));
@@ -164,7 +172,6 @@ export default function ChatPage() {
       setStreaming(false);
       setStreamingText("");
       setStatusText("");
-      setDrafting(false);
       setDraftNotice("");
       if (!aborted) {
         await load();
@@ -223,7 +230,6 @@ export default function ChatPage() {
         streaming={streaming}
         streamingText={streamingText}
         statusText={statusText}
-        drafting={drafting}
         draftNotice={draftNotice}
         error={error}
         onEvidence={(item: ChatEvidence) =>
