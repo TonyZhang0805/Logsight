@@ -253,7 +253,7 @@ v1 是「全量重读 → 五维洞察 → 报告 → diff → 反馈」的报�
 - 用户问跟日记无关的通用问题：温和拉回（「这个我可以陪你聊，但我更想先听听它和你日记里的哪段有关」）；不变成通用助手。
 - 用户问「你能做什么」：简短说明「读你的日记、陪你回忆、指回原文、需要时联网查公开资料」。
 - 用户情绪很重时：先接住，再决定是否回看日记；不急着分析。安全边界见 §3.4。
-- 流式：先显示状态（「我在翻 9 月到 11 月的日记…」），再以「草稿 · 核对中」逐字显示模型生成的正文；完整 JSON 到达后过证据门禁，通过 `replace` 为最终文本，失败 `retract` 并重说/兜底。见 §6.11。
+- 流式（2026-12-17 更新）：先显示状态（「我在翻 9 月到 11 月的日记…」），再逐字显示模型生成的正文；完整 JSON 到达后在后台过证据门禁，通过 `replace` 为最终文本，失败 `retract` 并重说/兜底。界面不显示「草稿 · 核对中」或 `checking` 状态；用户接近页面底部时自动跟随滚动。见 §6.11 与 [流式呈现修复设计](2026-12-17-chat-streaming-ux-design.md)。
 - 失败：保留用户消息，显示「我这边刚刚没接上，再试一次好吗？」+ 重试；不产生半截回答。
 - 并发：同一会话同时只允许一个回答生成；前端发送中禁用发送；后端 409。
 
@@ -618,7 +618,7 @@ event: replace
 data: {"text":"校验后的最终文本..."}
 
 event: retract
-data: {"message":"刚才那句没通过核对，我收回重说。"}
+data: {"message":"刚才那句和日记原文没对上，我重新说。"}
 
 event: web_sources
 data: {"items":[{"title":"...","url":"...","domain":"...","snippet":"..."}]}
@@ -630,7 +630,7 @@ event: error
 data: {"message":"我这边刚刚没接上，再试一次好吗？"}
 ```
 
-- 事件顺序：`status` → `ranges` → `draft` → `token`（模型生成的草稿）→ `status checking` → `replace`（校验通过）或 `retract`（校验失败）→ `evidence` → `web_sources` → `done`；失败发 `error`。
+- 事件顺序：`status` → `ranges` → `draft` → `token`（模型生成的草稿）→ `replace`（后台证据校验通过）或 `retract`（校验失败）→ `evidence` → `web_sources` → `done`；失败发 `error`。证据校验是后台行为，不发可见的 `checking` status。
 - 客户端用 `fetch` + `ReadableStream` 解析 SSE；不用 `EventSource`（POST）。
 - 断开：服务端取消任务；用户消息保留；助手消息不落库；前端显示重试。
 - 同一会话并发：409 `{"detail":"这个会话正在回答中"}`。
@@ -938,9 +938,9 @@ ZHIPU_SEARCH_RECENCY=noLimit
 
 ### 6.11 流式、错误、并发
 
-- **真 token 草稿 + 校验替换**：DeepSeek 以 `stream=true` 返回 JSON；服务端从 `answer` 字段增量提取，发 `draft` / `token`；前端标「草稿 · 核对中」。完整 JSON 到达后过证据门禁：通过发 `replace`（最终文本 + evidence）；失败发 `retract`，清空气泡后 repair / 兜底。
-- 状态阶段：`resolving`（看时间）→ `reading`（翻日记）→ `searching_web`（可选）→ `writing`（组织语言 / 生成草稿）→ `checking`（证据校验）→ `done`。
-- 前端：乐观显示用户消息；助手占位显示状态；草稿 token 到达即逐字追加，显示「草稿 · 核对中」；`replace` 后去掉草稿标记、显示最终文本；`retract` 后清空并显示「我收回重说」；evidence 在 `replace` 后渲染；自动滚动仅当用户接近底部。
+- **真 token 草稿 + 校验替换**：DeepSeek 以 `stream=true` 返回 JSON；服务端从 `answer` 字段增量提取，发 `draft` / `token`；前端不显示核对标签，逐字显示正文。完整 JSON 到达后在后台过证据门禁：通过发 `replace`（最终文本 + evidence）；失败发 `retract`，清空气泡后 repair / 兜底。校验本身、日志和 repair 次数不变。
+- 状态阶段（2026-12-17 更新）：`resolving`（看时间）→ `reading`（翻日记）→ `searching_web`（可选）→ `writing`（组织语言 / 生成草稿）→ `done`；证据校验（`checking`）是内部步骤，不再发到前端。
+- 前端（2026-12-17 更新）：乐观显示用户消息；助手占位显示状态；草稿 token 到达即逐字追加，不显示「草稿 · 核对中」；`replace` 后显示最终文本；`retract` 后清空并显示「刚才那句和日记原文没对上，我重新说。」；evidence 在 `replace` 后渲染；接近页面底部时自动跟随，用户上翻后不抢滚动，回到底部或再次发送后恢复。
 - 取消：客户端断开 → 取消 asyncio task；不落 assistant message；user message 保留。
 - 错误：统一温柔文案；不暴露 stack / key / 日记内容；日志只记 error type / id / latency。
 - 并发：会话级 `asyncio.Lock` + DB status；同一会话 409；不同会话可并行（单用户，一般不会）。
@@ -1002,9 +1002,9 @@ ZHIPU_SEARCH_RECENCY=noLimit
 
 ### 7.3 状态与流
 
-- 聊天流：`api.streamChat` POST + ReadableStream + SSE 解析；处理 status / ranges / draft / token / replace / retract / evidence / web_sources / done / error；草稿显示「草稿 · 核对中」。
+- 聊天流：`api.streamChat` POST + ReadableStream + SSE 解析；处理 status / ranges / draft / token / replace / retract / evidence / web_sources / done / error；草稿不显示核对标签。
 - 乐观用户消息；助手占位；失败重试。
-- 滚动：接近底部才自动滚；用户上翻不抢。
+- 滚动：接近底部才自动跟随；用户上翻不抢，回到底部或再次发送后恢复。
 - 卡片：进入页面 / focus 时 `GET /api/recent-card`；generating 时轮询；新卡到更新组件。
 - 删除会话：确认 → DELETE → 回列表 / toast。
 - 证据 drawer：不卸载 ChatPage；关闭恢复滚动。

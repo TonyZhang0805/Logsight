@@ -1,7 +1,7 @@
 # 聊天流式呈现修复设计（输入框遮挡 / 核对提示）
 
 > 日期：2026-12-17  
-> 状态：已获作者确认，待实施  
+> 状态：已获作者确认并实施，待 PR 合并
 > 关联：[PRD](../../PRD.md) · [v2 对话式回忆设计](2026-12-07-chat-recall-design.md)
 
 ## 背景与根因
@@ -53,3 +53,10 @@
 - 后端单测：流式事件顺序中不再出现 `checking` status；撤回后最终仍只有一条落库 assistant 消息。
 - Playwright：聊天生成完成后，最后一条消息和证据模块在 sticky 输入框上方；部署后可用真实布局验证。
 - 前端 typecheck / Vitest / build，后端 lint / tests；由 CI 的 `backend`、`frontend` 再确认。
+
+## 实测（2026-12-17）
+
+- 后端：`ruff check .` 通过；完整 pytest **226 passed**。
+- 前端：`npm run typecheck` 通过；Vitest **59 passed**；`npm run build` 通过。
+- E2E：隔离 mock 库 + 端口 8011 跑 **6 passed**；`recall.spec.ts` 实测最后一条消息底部不高于输入框顶部，且输入框在视口内。
+- mock eval：`make eval-chat` → `cases=40 errors=0 cards=6`（只证明事件变更没有破坏 mock 回归，不是质量验收）。

@@ -775,7 +775,7 @@ git commit -m "feat(web): add recall list and live recent card"
 
 **Interfaces:**
 - `useChatStream()` → `{run(conversationId, content, allowWeb), status, streamingText, error}`; parses SSE `status|ranges|draft|token|replace|retract|evidence|web_sources|done|error`.
-- 实现时用 `api.streamChat` 直接消费真草稿 token；`draft` 显示「草稿 · 核对中」，`replace` 显示最终文本，`retract` 清空并提示重说；不建额外 typewriter。
+- 实现时用 `api.streamChat` 直接消费真草稿 token；`draft` / `replace` / `retract` 的当前展示口径见 [2026-12-17 流式呈现修复设计](../specs/2026-12-17-chat-streaming-ux-design.md)（可见「草稿 · 核对中」已移除）；不建额外 typewriter。
 - `<MessageList messages={...} onEvidence={...} />`, `<Composer onSend disabled allowWeb onWebToggle />`, `<EvidenceChips items={...} onOpen />`, `<EntryDrawer entryId=... quote=... onClose />`.
 - Route `/recall/:id`, `/entries/:id`.
 

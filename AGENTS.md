@@ -8,7 +8,7 @@
 - 双重目标：真实自用 + 作者求职「AI 产品经理实习」的简历项目。产品判断、Agent 架构、评测闭环与代码同等重要。
 
 ## 当前阶段
-- v2 设计 / PRD / 计划已批准；核心实现、专注写作 / 编辑草稿 / 日期冲突、作者人评反馈（PR #5 → #6 → #7，合并提交 `5aa6b0a`）已于 2026-12-17 合入 `main`；随后证据门禁 repair（PR #9）与 v1 死代码清理（PR #10）合入，功能分支已删。后续从 `main` 开分支。后端 226 测试、前端 Vitest 55、E2E 6、mock eval 通过。
+- v2 设计 / PRD / 计划已批准；核心实现、专注写作 / 编辑草稿 / 日期冲突、作者人评反馈（PR #5 → #6 → #7，合并提交 `5aa6b0a`）已于 2026-12-17 合入 `main`；随后证据门禁 repair（PR #9）与 v1 死代码清理（PR #10）合入，功能分支已删。后续从 `main` 开分支。后端 226 测试、前端 Vitest 59、E2E 6、mock eval 通过。
 - 日记写作：列表内联 composer 与 `/write` 专注写作页共享同一份新日记草稿（日期 + 正文）；输入停顿约 600ms 自动保存到服务端 `drafts` 单例表 + 本机 localStorage；切页 / 刷新 / 停止应用重启后恢复；保存日记时同事务清除草稿，草稿不触发最近卡。设计见 `docs/superpowers/specs/2026-12-09-focus-writing-drafts-design.md`。
 - 编辑已有日记：列表「编辑」/ 原文页进入 `/write/:entryId`（同一 `WritingDesk`，日期固定）；`entry_drafts` 按 entry 保存未保存修改，自动保存到服务端 + localStorage；未保存时原文与列表不变，原文页提示继续编辑；`PATCH` 成功同事务清除编辑草稿，`base_content_hash` 防迟到 autosave。
 - 日期冲突：新写日记选择已有日记的日期时弹窗「YYYY-MM-DD 已有日记」，可退出或进入当天编辑；草稿日期在确认空闲前不变；保存 409 也走同一弹窗。
@@ -16,7 +16,8 @@
 - v1.1 PR #4 已作为基线合入 `main`（commit 2e8057c）。
 - v2 上下文策略 C（预算内全量 + 超预算摘要/检索）、会话独立、最近卡全局实时、时间策略 C、联网用智谱 Web Search。
 - 日记列表分页 10 篇/页（首页/上一页/下一页/末页/页码跳转），预览最多 5 行，超出省略；点单篇看完整。
-- 聊天为真 token 草稿流式：`draft` / `token` 先出，证据门禁通过 `replace` 为最终文本；失败 `retract` + repair / 兜底；草稿不落库。
+- 聊天为真 token 草稿流式：`draft` / `token` 先出，证据门禁通过 `replace` 为最终文本；失败 `retract` + repair / 兜底；草稿不落库；界面不显示「草稿 · 核对中」或 `checking` 状态（2026-12-17 起）。
+- 2026-12-17 聊天流式呈现：`useChatAutoScroll` 在用户接近页面底部时跟随生成滚到底部（发送 / 加载也会重新跟随），上翻后不抢滚动；sticky 输入框不再遮住最新回答。证据门禁与 repair 不变，`checking` 状态不再发给前端；撤回文案为「刚才那句和日记原文没对上，我重新说。」。设计见 `docs/superpowers/specs/2026-12-17-chat-streaming-ux-design.md`。本次后端 226、Vitest 59、E2E 6 通过。
 - 回答温度（2026-12-16）：按真实语料作者人评总备注，system prompt 新增 `【情绪价值】`：情绪 / 努力信号要有具体接住 + 一句轻的肯定 / 鼓励 / 提醒；心疼但不撒娇（不用「亲亲」「抱抱」），加暖不删事实 / evidence。设计见 `docs/superpowers/specs/2026-12-16-recall-warmth-and-web-visibility-design.md`。
 - 联网可见性（2026-12-16）：每条助手消息持久显示联网状态（本次未联网 / 已联网搜索 query + 来源数 / 无结果 / 失败 / 隐私拦截 / 未开启 / 未配置），输入框开关叫「允许联网」；状态在 `messages.web_searches_json`（旧消息 null；新消息 `[]` 表示确认未用）。被 8 字护栏拦下的 query 不保存、不显示。既有本地库没有 `alembic_version`，`init_db` 启动时会补这列；新库 / 迁移链仍走 Alembic。
 - v2 评测：20 dev / 20 validation / 30 test + 3/3/6 卡；harness 与 mock 已跑通。首次 live Test 30+6 未通过（指标 bug / 1 error / range 标签）；修正后新 10-case holdout + 2 卡 L1 全绿（0 error，见 `eval/results/2026-12-07-chat-holdout-live.md`）。原 Test 30 未重跑；不能声称 Test 验收通过。

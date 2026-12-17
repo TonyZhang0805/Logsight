@@ -113,7 +113,7 @@ git commit -m "fix(web): follow chat stream above composer"
 
 **Interfaces:**
 - MessageList no longer accepts `drafting` and renders no `草稿 · 核对中` badge.
-- ChatPage no longer keeps a `drafting` state, ignores `draft` events, and uses the new fallback retract message.
+- ChatPage no longer keeps a `drafting` state; it uses `draft` events only to clear a stale retract notice and uses the new fallback retract message.
 - Backend pipeline stops emitting the `status` event with stage `checking`; it still calls `validate_answer`, logs reasons, retracts, repairs, and stores exactly one assistant message.
 - Backend `_retract` and Frontend fallback text both use `刚才那句和日记原文没对上，我重新说。`
 
@@ -144,7 +144,7 @@ Expected: FAIL because the badge/status still exists and the copy/event contract
 
 - [ ] **Step 3: Implement the UI and event cleanup**
 
-- Remove the `drafting` prop/state and `draft` handling; remove the `draft-badge` JSX and its CSS (including the badge-only reduced-motion rule).
+- Remove the `drafting` prop/state; keep the `draft` event only to clear the old retract notice; remove the `draft-badge` JSX and its CSS (including the badge-only reduced-motion rule).
 - In ChatPage `retract`, keep `setStreamingText("")`, remove the drafting state call, update the fallback string.
 - Remove `await emit(_status_event("checking", "我在核对这句话"))` from `pipeline.py`; update `_retract` string.
 - Keep `logger.info` evidence-rejection logs and the repair loop unchanged.
