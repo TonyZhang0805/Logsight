@@ -242,19 +242,13 @@ it("does not apply a failed send's late error onto a newer retry in the same con
 
   renderChat("/recall/c1");
   await screen.findByText("c1 的第一条消息");
-  for (const _ of [0, 1]) {
-    const toggle = screen.queryByRole("button", { name: "展开最近卡" });
-    if (toggle) fireEvent.click(toggle);
-  }
+  fireEvent.click(await screen.findByRole("button", { name: "展开最近卡" }));
   fireEvent.click(await screen.findByRole("button", { name: "再问一次" }));
 
   await screen.findByText("第一次回答失败了");
   await waitFor(() => expect(releaseOldLoad).not.toBeNull());
 
-  for (const _ of [0, 1]) {
-    const toggle = screen.queryByRole("button", { name: "展开最近卡" });
-    if (toggle) fireEvent.click(toggle);
-  }
+  fireEvent.click(await screen.findByRole("button", { name: "展开最近卡" }));
   fireEvent.click(await screen.findByRole("button", { name: "再问一次" }));
   await waitFor(() => expect(sendCount).toBe(2));
 
