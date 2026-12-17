@@ -530,7 +530,7 @@ class ChatPipeline:
         await emit(
             ChatEvent(
                 event="retract",
-                data={"message": "刚才那句没通过核对，我收回重说。"},
+                data={"message": "刚才那句和日记原文没对上，我重新说。"},
             )
         )
 
@@ -633,7 +633,6 @@ class ChatPipeline:
                 current_action = action
                 current_draft = draft
                 while True:
-                    await emit(_status_event("checking", "我在核对这句话"))
                     try:
                         answer = validate_answer(
                             current_action,

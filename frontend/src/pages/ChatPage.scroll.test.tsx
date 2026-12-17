@@ -200,3 +200,40 @@ it("resumes following when a new question is sent after scrolling up", async () 
     chat.controller()!.close();
   });
 });
+
+it("hides checking status and uses the natural retract notice", async () => {
+  const chat = stubChatFetch();
+  renderChat();
+
+  await screen.findByText("旧消息");
+  await sendQuestion("问一个问题");
+  await waitFor(() => expect(chat.controller()).not.toBeNull());
+
+  await act(async () => {
+    chat.controller()!.enqueue(
+      sse("status", { stage: "checking", detail: "我在核对这句话" }),
+    );
+  });
+  expect(screen.getByText("我在看该翻哪段日记…")).toBeInTheDocument();
+  expect(screen.queryByText("我在核对这句话")).not.toBeInTheDocument();
+
+  await act(async () => {
+    chat.controller()!.enqueue(sse("draft", { state: "start" }));
+    chat.controller()!.enqueue(sse("token", { text: "这是一句草稿" }));
+  });
+  await waitFor(() => expect(screen.getByText(/这是一句草稿/)).toBeInTheDocument());
+  expect(screen.queryByText("草稿 · 核对中")).not.toBeInTheDocument();
+
+  await act(async () => {
+    chat.controller()!.enqueue(sse("retract", {}));
+  });
+  await waitFor(() =>
+    expect(screen.getByText("刚才那句和日记原文没对上，我重新说。")).toBeInTheDocument(),
+  );
+  expect(screen.queryByText(/核对/)).not.toBeInTheDocument();
+
+  await act(async () => {
+    chat.controller()!.close();
+  });
+  await screen.findByRole("button", { name: "发送" });
+});
