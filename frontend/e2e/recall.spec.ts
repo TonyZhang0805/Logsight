@@ -45,9 +45,13 @@ test("recall card, chat answer, and evidence drawer", async ({ page, request }) 
         const messages = [...document.querySelectorAll(".message-list .message")];
         const last = messages[messages.length - 1]?.getBoundingClientRect();
         const composer = document.querySelector(".composer")?.getBoundingClientRect();
+        const root = document.documentElement;
+        const viewportBottom = window.scrollY + window.innerHeight;
         return Boolean(
           last &&
             composer &&
+            root.scrollHeight > window.innerHeight + 120 &&
+            viewportBottom >= root.scrollHeight - 120 &&
             last.bottom <= composer.top + 1 &&
             composer.top < window.innerHeight,
         );

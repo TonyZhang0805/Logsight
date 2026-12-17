@@ -23,13 +23,25 @@ export function useChatAutoScroll(
   updates: readonly unknown[],
 ): () => void {
   const followingRef = useRef(true);
+  const lastScrollYRef = useRef(0);
   const followNow = useCallback(() => {
     followingRef.current = true;
   }, []);
 
   useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
     const handleScroll = () => {
-      followingRef.current = isNearBottom();
+      const scrollY = window.scrollY;
+      const previousScrollY = lastScrollYRef.current;
+      lastScrollYRef.current = scrollY;
+      if (followingRef.current) {
+        if (!isNearBottom()) followingRef.current = false;
+      } else if (scrollY > previousScrollY && isNearBottom()) {
+        // Only an actual downward scroll means the reader returned to the
+        // bottom. A content shrink can clamp the page to the bottom while
+        // firing a scroll event; that must not re-enable following.
+        followingRef.current = true;
+      }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);

@@ -201,6 +201,44 @@ it("resumes following when a new question is sent after scrolling up", async () 
   });
 });
 
+it("does not resume following when a content shrink clamps the page to the bottom", async () => {
+  const chat = stubChatFetch();
+  renderChat();
+
+  await screen.findByText("旧消息");
+  await sendQuestion("问一个长问题");
+  await waitFor(() => expect(chat.controller()).not.toBeNull());
+
+  // The reader deliberately scrolls partway up from the bottom of a long draft.
+  pageScrollHeight = 3000;
+  pageScrollY = 1200;
+  document.documentElement.scrollTop = 1200;
+  await act(async () => {
+    window.dispatchEvent(new Event("scroll"));
+  });
+
+  // A draft retract/final reload shortens the page. The browser clamps scrollY
+  // to the new maximum (the bottom) and fires a scroll event; this is not the
+  // reader returning to the bottom.
+  pageScrollHeight = 1700;
+  pageScrollY = 900;
+  document.documentElement.scrollTop = 900;
+  await act(async () => {
+    window.dispatchEvent(new Event("scroll"));
+  });
+
+  pageScrollHeight = 2400;
+  await act(async () => {
+    chat.controller()!.enqueue(sse("token", { text: "新的说法" }));
+  });
+  await waitFor(() => expect(screen.getByText(/新的说法/)).toBeInTheDocument());
+  expect(document.documentElement.scrollTop).toBe(900);
+
+  await act(async () => {
+    chat.controller()!.close();
+  });
+});
+
 it("hides checking status and uses the natural retract notice", async () => {
   const chat = stubChatFetch();
   renderChat();
